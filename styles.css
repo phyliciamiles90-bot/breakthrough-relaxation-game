@@ -1,0 +1,338 @@
+:root {
+  color-scheme: dark;
+  --ink: #efe7d8;
+  --muted: #aaa39a;
+  --ember: #e4a87c;
+  --ember-bright: #ffd2a8;
+  --wall: #17181a;
+  --wall-line: #303135;
+  --background: #0c0d0f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: 78px 1fr;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(12, 13, 15, 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.22em;
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(255, 210, 168, 0.72);
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 12px rgba(228, 168, 124, 0.12);
+}
+
+.sound-button,
+.again-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.sound-icon {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+
+.sound-icon i {
+  display: block;
+  width: 2px;
+  background: var(--ember);
+  border-radius: 2px;
+  animation: sound 1.2s ease-in-out infinite alternate;
+}
+
+.sound-icon i:nth-child(1) {
+  height: 7px;
+}
+
+.sound-icon i:nth-child(2) {
+  height: 13px;
+  animation-delay: -0.4s;
+}
+
+.sound-icon i:nth-child(3) {
+  height: 9px;
+  animation-delay: -0.8s;
+}
+
+.sound-button.muted .sound-icon i {
+  height: 2px;
+  animation: none;
+  background: #777;
+}
+
+.game {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: crosshair;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(228, 168, 124, 0.055), transparent 30%),
+    linear-gradient(145deg, #101114 0%, #0b0c0e 100%);
+  touch-action: none;
+}
+
+#wallCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.intro,
+.release-copy,
+.energy {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.intro {
+  left: 50%;
+  bottom: 8.5%;
+  width: min(620px, calc(100% - 48px));
+  transform: translateX(-50%);
+  text-align: center;
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.intro.started {
+  opacity: 0.22;
+  transform: translateX(-50%) translateY(8px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--ember);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 0.96;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.75);
+}
+
+.instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 22px 0 0;
+  color: #c4bdB3;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.gesture {
+  position: relative;
+  width: 46px;
+  height: 24px;
+}
+
+.gesture-line {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 11px;
+  height: 1px;
+  background: rgba(228, 168, 124, 0.5);
+}
+
+.gesture-orb {
+  position: absolute;
+  top: 7px;
+  left: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ember-bright);
+  box-shadow: 0 0 14px rgba(255, 210, 168, 0.75);
+  animation: drag 1.8s ease-in-out infinite;
+}
+
+.energy {
+  left: 42px;
+  bottom: 38px;
+  width: 220px;
+}
+
+.energy-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.energy-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.energy-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #a86f56, var(--ember-bright));
+  box-shadow: 0 0 12px rgba(255, 210, 168, 0.5);
+  transition: width 180ms ease;
+}
+
+.release-copy {
+  left: 50%;
+  top: 50%;
+  width: min(620px, calc(100% - 48px));
+  transform: translate(-50%, -45%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 900ms ease, transform 900ms cubic-bezier(.2,.8,.2,1);
+}
+
+.release-copy.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.release-copy h2 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.again-button {
+  margin-top: 28px;
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 210, 168, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 210, 168, 0.07);
+  color: var(--ember-bright);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.again-button:hover {
+  background: rgba(255, 210, 168, 0.14);
+  transform: translateY(-2px);
+}
+
+@keyframes drag {
+  0%, 15% { transform: translateX(0); opacity: 0.4; }
+  55%, 85% { transform: translateX(30px); opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0; }
+}
+
+@keyframes sound {
+  from { transform: scaleY(0.55); }
+  to { transform: scaleY(1); }
+}
+
+@media (max-width: 700px) {
+  .app {
+    grid-template-rows: 64px 1fr;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .brand {
+    font-size: 10px;
+  }
+
+  .brand-mark {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sound-button #soundLabel {
+    display: none;
+  }
+
+  .intro {
+    bottom: 12%;
+  }
+
+  .energy {
+    left: 20px;
+    bottom: 20px;
+    width: 180px;
+  }
+}

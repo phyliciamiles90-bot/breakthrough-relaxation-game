@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breakthrough</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0d0f'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23e4a87c'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>BREAKTHROUGH</span>
+        </div>
+        <button class="sound-button" id="soundButton" type="button" aria-label="Mute sound">
+          <span class="sound-icon" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span id="soundLabel">SOUND ON</span>
+        </button>
+      </header>
+
+      <section class="game" id="game" aria-label="Interactive tension release game">
+        <canvas id="wallCanvas"></canvas>
+
+        <div class="intro" id="intro">
+          <p class="eyebrow">Let it move through you</p>
+          <h1>Break the tension.</h1>
+          <p class="instruction">
+            <span class="gesture" aria-hidden="true">
+              <span class="gesture-line"></span>
+              <span class="gesture-orb"></span>
+            </span>
+            Drag firmly across the wall
+          </p>
+        </div>
+
+        <div class="release-copy" id="releaseCopy" aria-live="polite">
+          <p class="eyebrow">The wall is gone</p>
+          <h2>Make room for what comes next.</h2>
+          <button class="again-button" id="againButton" type="button">Begin again</button>
+        </div>
+
+        <div class="energy">
+          <div class="energy-label">
+            <span>Pressure released</span>
+            <span id="energyValue">0%</span>
+          </div>
+          <div class="energy-track">
+            <div class="energy-fill" id="energyFill"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
